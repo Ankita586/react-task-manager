@@ -1,16 +1,41 @@
-# React + Vite
+React Task Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A simple and responsive task management application built with React, JavaScript, and Tailwind CSS.
 
-Currently, two official plugins are available:
+This project is part of my journey to learn React through hands-on development, understand core concepts, and explore how real-world frontend applications are structured and built.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+🎯 Project Goal
 
-## React Compiler
+The goal is to build a functional task manager while strengthening my understanding of React, JavaScript fundamentals, component architecture, and frontend development practices.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Rather than just learning concepts theoretically, I am implementing them step by step through practical features.
 
-## Expanding the Oxlint configuration
+🛠️ Tech Stack
+Frontend: React
+Language: JavaScript
+Styling: Tailwind CSS v4
+Build Tool: Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+📁 Project Structure
+src/
+├── components/
+│   ├── Navbar.jsx
+│   ├── ProgressBar.jsx
+│   └── TaskCard.jsx
+│
+├── pages/
+│   ├── Dashboard.jsx
+│   └── Tasks.jsx
+│
+├── App.css
+├── App.jsx
+├── index.css
+└── main.jsx
+
+🚀 Future Improvements:
+Persist tasks using Local Storage.
+Implement functional light and dark themes.
+Introduce React Router for navigation.
+Integrate external APIs.
+Improve UI, accessibility, and responsiveness.
+Explore additional productivity features.
