@@ -1,63 +1,72 @@
-const Dashboard=()=> {
-    return (
-        <div className="max-w-6xl mx-auto px-6 py-10">
 
-            {/* Welcome Section */}
-            <div className="mb-8">
-                <h1 className="text-3xl font-bold text-gray-800">
-                    Dashboard
-                </h1>
+function Dashboard({ tasks }) {
 
-                <p className="text-gray-500 mt-2">
-                    Welcome back! Here's your productivity overview.
-                </p>
-            </div>
+  const totalTasks = tasks.length;
 
-            {/* Summary Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+  const completedTasks = tasks.filter(
+    (task) => task.completed
+  ).length;
 
-                <div className="bg-white p-6 rounded-xl border border-gray-200">
-                    <p className="text-gray-500">Total Tasks</p>
-                    <h2 className="text-3xl font-bold mt-2">12</h2>
-                </div>
+  const pendingTasks = totalTasks - completedTasks;//mathematical formulae
 
-                <div className="bg-white p-6 rounded-xl border border-gray-200">
-                    <p className="text-gray-500">Completed</p>
-                    <h2 className="text-3xl font-bold text-green-600 mt-2">8</h2>
-                </div>
+  const progress = totalTasks === 0
+    ? 0
+    : Math.round((completedTasks / totalTasks) * 100);
 
-                <div className="bg-white p-6 rounded-xl border border-gray-200">
-                    <p className="text-gray-500">Pending</p>
-                    <h2 className="text-3xl font-bold text-blue-600 mt-2">4</h2>
-                </div>
+  return (
+    <section id="dashboard" className="mb-10">
 
-            </div>
+      <h2 className="text-2xl font-bold text-slate-800">
+        Dashboard
+      </h2>
 
-            {/* Progress Section */}
-            <div className="bg-white p-6 rounded-xl border border-gray-200 mt-8">
+      <p className="text-slate-500 mt-2 mb-6">
+        Welcome back! Let's organize your day.
+      </p>
 
-                <h2 className="text-lg font-semibold text-gray-800">
-                    Overall Progress
-                </h2>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
-                <div className="flex justify-between mt-4 mb-2">
-                    <span className="text-sm text-gray-500">
-                        Tasks completed
-                    </span>
-
-                    <span className="text-sm font-semibold text-blue-600">
-                        67%
-                    </span>
-                </div>
-
-                <div className="w-full bg-gray-100 rounded-full h-3">
-                    <div className="bg-blue-600 h-3 rounded-full w-2/3"></div>
-                </div>
-
-            </div>
-
+        <div className="bg-white p-5 rounded-xl border">
+          <p className="text-slate-500">Total Tasks</p>
+          <h3 className="text-3xl font-bold mt-2">
+            {totalTasks}
+          </h3>
         </div>
-    );
+
+        <div className="bg-white p-5 rounded-xl border">
+          <p className="text-slate-500">Completed</p>
+          <h3 className="text-3xl font-bold text-green-600 mt-2">
+            {completedTasks}
+          </h3>
+        </div>
+
+        <div className="bg-white p-5 rounded-xl border">
+          <p className="text-slate-500">Pending</p>
+          <h3 className="text-3xl font-bold text-orange-500 mt-2">
+            {pendingTasks}
+          </h3>
+        </div>
+
+      </div>
+
+      <div className="mt-6 bg-white p-5 rounded-xl border">
+
+        <div className="flex justify-between mb-3">
+          <span className="font-medium">Overall Progress</span>
+          <span className="font-semibold">{progress}%</span>
+        </div>
+
+        <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div
+            className="h-full bg-blue-600 rounded-full transition-all"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+
+      </div>
+
+    </section>
+  );
 }
 
 export default Dashboard;

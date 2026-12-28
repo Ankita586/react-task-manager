@@ -1,164 +1,254 @@
+
 import { useState } from "react";
+import TaskCard from "../components/TaskCard";
 
-const Tasks = () => {
-  // State: Stores all tasks
-  const [tasks, setTasks] = useState([]);
-
-  // State: Controls the task title and date input fields
+function Tasks({ tasks, setTasks }) {
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDate, setTaskDate] = useState("");
+  const [selectedDate, setSelectedDate] = useState("");
 
-  
+  const [filter, setFilter] = useState("all");
 
-  // Add a new task to the task list
-  const handleAddTask = (e) => {
+  const [editingTask, setEditingTask] = useState(null);
+  const [editedTitle, setEditedTitle] = useState("");
+  const [editedDate, setEditedDate] = useState("");
+
+  // Get unique dates from tasks
+  const allDates = tasks.map((task) => task.date);
+
+  const dates = allDates.filter(
+    (date, index) => date && allDates.indexOf(date) === index
+  );
+
+  // Get tasks for selected date
+  const selectedTasks = tasks.filter(
+    (task) => task.date === selectedDate
+  );
+
+  // Apply status filter
+  const filteredTasks = selectedTasks.filter((task) => {
+    if (filter === "pending") return !task.completed;
+    if (filter === "completed") return task.completed;
+    return true;
+  });
+
+  // Add task
+  function handleAddTask(e) {
     e.preventDefault();
 
-    // Prevent adding an empty task
-    if (!taskTitle.trim()) return;
+    if (taskTitle.trim() === "" || taskDate === "") return;
 
-    // Create a new task object
     const newTask = {
       id: Date.now(),
-      title: taskTitle.trim(),
-      date: taskDate,
+      title: taskTitle,
       completed: false,
+      date: taskDate,
     };
 
-    // Add the new task without modifying the existing array
-    setTasks((prevTasks) => [...prevTasks, newTask]);
+    setTasks([...tasks, newTask]);
 
-    // Reset input fields after adding the task
+    setSelectedDate(taskDate);
     setTaskTitle("");
-    setTaskDate("");
-  };
-
-  // Toggle the completion status of a task
-  const handleToggleTask = (id) => {
-    setTasks((prevTasks) =>
-      prevTasks.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task,
-      ),
-    );
-  };
-
-  // Delete a task using its unique ID
-  const handleDeleteTask = (id) => {
-    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
-  };
-
-  // Sort tasks: pending tasks first, completed tasks last
-  const sortedTasks = [...tasks].sort((a, b) => a.completed - b.completed);
-
-
-//Create the grouped data
-  const groupedDates = [
-    ...new Set(sortedTasks.map((task) => task.date)),
-  ].sort();
-const groupedTasks = tasks.reduce((groups, task) => {
-  const date = task.date;
-
-  if (!groups[date]) {
-    groups[date] = [];
   }
 
-  groups[date].push(task);
+  // Complete task
+  function handleToggleTask(id) {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id
+          ? { ...task, completed: !task.completed }
+          : task
+      )
+    );
+  }
 
-  return groups;
-}, {});
+  // Delete task
+  function handleDeleteTask(id) {
+    setTasks(tasks.filter((task) => task.id !== id));
+  }
+
+  // Edit task
+  function handleEdit(task) {
+    setEditingTask(task);
+    setEditedTitle(task.title);
+    setEditedDate(task.date);
+  }
+
+  // Update task
+  function handleUpdateTask(e) {
+    e.preventDefault();
+
+    if (editedTitle.trim() === "" || editedDate === "") return;
+
+    setTasks(
+      tasks.map((task) =>
+        task.id === editingTask.id
+          ? {
+              ...task,
+              title: editedTitle,
+              date: editedDate,
+            }
+          : task
+      )
+    );
+
+    setSelectedDate(editedDate);
+    setEditingTask(null);
+    setEditedTitle("");
+    setEditedDate("");
+  }
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-10">
-      {/* Page Heading */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-800">My Tasks</h1>
+    <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
 
-        <p className="text-gray-500 mt-2">
-          Organize your day, one task at a time.
-        </p>
-      </div>
+      <h2 className="text-2xl font-bold text-slate-800">
+        My Tasks
+      </h2>
 
-      {/* Add Task Form */}
-      <div className="bg-white p-6 rounded-xl border border-gray-200 mb-8">
-        <h2 className="text-lg font-semibold mb-4">Add a New Task</h2>
+      <p className="text-slate-500 text-sm mt-1 mb-6">
+        Plan your tasks day by day.
+      </p>
 
-        <form onSubmit={handleAddTask}>
-          <div className="flex flex-col md:flex-row gap-4">
-            {/* Task Title Input */}
-            <input
-              type="text"
-              placeholder="Enter your task"
-              value={taskTitle}
-              onChange={(e) => setTaskTitle(e.target.value)}
-              className="flex-1 border border-gray-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500"
-            />
+      {/* Add task */}
+      <form
+        onSubmit={handleAddTask}
+        className="bg-white border rounded-xl p-4 flex flex-col sm:flex-row gap-3"
+      >
+        <input
+          type="text"
+          placeholder="Enter task..."
+          value={taskTitle}
+          onChange={(e) => setTaskTitle(e.target.value)}
+          className="flex-1 min-w-0 border rounded-lg px-3 py-3"
+        />
 
-            {/* Task Date Input */}
-            <input
-              type="date"
-              value={taskDate}
-              onChange={(e) => setTaskDate(e.target.value)}
-              className="border border-gray-300 rounded-lg px-4 py-3"
-            />
+        <input
+          type="date"
+          value={taskDate}
+          onChange={(e) => setTaskDate(e.target.value)}
+          required
+          className="border rounded-lg px-3 py-3"
+        />
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition"
-            >
-              Add Task
-            </button>
-          </div>
-        </form>
-      </div>
+        <button
+          type="submit"
+          className="bg-blue-600 text-white rounded-lg px-5 py-3"
+        >
+          Add Task
+        </button>
+      </form>
 
-      {/* Task List Section */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        {/* Task List Header */}
-        <div className="flex justify-between items-center mb-5">
-          <h2 className="text-lg font-semibold">Your Tasks</h2>
+      {/* Date boxes */}
+      <div className="mt-8">
+        <h3 className="font-semibold text-lg mb-4">
+          Your Schedule
+        </h3>
 
-          <span className="text-sm text-gray-500">{tasks.length} Tasks</span>
-        </div>
-
-        {/* Conditional Rendering: Empty State or Task List */}
-        {tasks.length === 0 ? (
-          <p className="text-gray-500 text-center py-8">
-            No tasks yet. Add your first task!
+        {dates.length === 0 ? (
+          <p className="text-slate-400 text-sm">
+            No scheduled tasks yet.
           </p>
         ) : (
-          <div className="space-y-3">
-            {/* Render Each Task */}
-            {sortedTasks.map((task) => (
-              <div key={task.id} className="flex items-center gap-3">
-                {/* Completion Checkbox */}
-                <input
-                  type="checkbox"
-                  checked={task.completed}
-                  onChange={() => handleToggleTask(task.id)}
-                />
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
 
-                {/* Task Title */}
-                <span
-                  className={task.completed ? "line-through text-gray-400" : ""}
-                >
-                  {task.title}
-                </span>
+            {dates.map((date) => (
+              <button
+                key={date}
+                onClick={() => setSelectedDate(date)}
+                className={`border rounded-xl p-4 text-left ${
+                  selectedDate === date
+                    ? "border-blue-500 bg-blue-50"
+                    : "bg-white hover:border-blue-300"
+                }`}
+              >
+                <p className="text-sm text-slate-500">
+                  {date}
+                </p>
 
-                {/* Delete Button */}
-                <button
-                  onClick={() => handleDeleteTask(task.id)}
-                  className="text-red-500 hover:text-red-700"
-                >
-                  ❌
-                </button>
-              </div>
+                <p className="text-lg font-bold mt-1">
+                  {tasks.filter((task) => task.date === date).length} Tasks
+                </p>
+              </button>
             ))}
+
           </div>
         )}
       </div>
-    </div>
+
+      {/* Tasks for selected date */}
+      <div className="mt-8">
+
+        <h3 className="font-semibold text-lg mb-4">
+          Tasks for {selectedDate || "Select a date"}
+        </h3>
+
+        {/* Status filters */}
+        <div className="flex flex-wrap gap-2 mb-5">
+          <button onClick={() => setFilter("all")}>All</button>
+          <button onClick={() => setFilter("pending")}>Pending</button>
+          <button onClick={() => setFilter("completed")}>Completed</button>
+        </div>
+
+        {/* Task list */}
+        <div className="space-y-3">
+
+          {filteredTasks.length === 0 ? (
+            <p className="text-slate-400">
+              Select a date to see your tasks.
+            </p>
+          ) : (
+            filteredTasks.map((task) => (
+              <div key={task.id}>
+
+                <TaskCard
+                  task={task}
+                  onToggle={handleToggleTask}
+                  onDelete={handleDeleteTask}
+                  onEdit={handleEdit}
+                />
+
+                {editingTask?.id === task.id && (
+                  <form
+                    onSubmit={handleUpdateTask}
+                    className="flex flex-col sm:flex-row gap-2 mt-3 p-3 border rounded-lg"
+                  >
+                    <input
+                      value={editedTitle}
+                      onChange={(e) => setEditedTitle(e.target.value)}
+                      className="flex-1 min-w-0 border rounded-lg p-2"
+                    />
+
+                    <input
+                      type="date"
+                      value={editedDate}
+                      onChange={(e) => setEditedDate(e.target.value)}
+                      required
+                      className="border rounded-lg p-2"
+                    />
+
+                    <button type="submit" className="bg-green-600 text-white px-4 py-2 rounded-lg">
+                      Save
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setEditingTask(null)}
+                      className="border px-4 py-2 rounded-lg"
+                    >
+                      Cancel
+                    </button>
+                  </form>
+                )}
+
+              </div>
+            ))
+          )}
+
+        </div>
+      </div>
+
+    </section>
   );
-};
+}
 
 export default Tasks;

@@ -1,43 +1,41 @@
-const Navbar=({ activePage, setActivePage })=> {
-    return (
-        <nav className="sticky top-0 z-50 bg-white border-b border-gray-200">
-            <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+import { NavLink } from "react-router-dom";
 
-                {/* Logo */}
-                <div className="text-xl font-bold text-blue-600">
-                    MiniWorkspace
-                </div>
+function Navbar() {
+  const navLinkClass = ({ isActive }) =>
+    `px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+      isActive
+        ? "bg-blue-600 text-white"
+        : "text-slate-600 hover:bg-slate-100"
+    }`;
 
-                {/* Navigation Links */}
-                <div className="flex items-center gap-8">
-                <button
-                        onClick={() => setActivePage("Dashboard")}
-                        className={activePage === "Dashboard"
-                            ? "text-blue-600 font-semibold"
-                            : "text-gray-600 hover:text-blue-600"}
-                    >
-                        Dashboard
-                    </button>
+  return (
+    <nav className="bg-white border-b border-slate-200">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
 
-                    <button
-                        onClick={() => setActivePage("Tasks")}
-                        className={activePage === "Tasks"
-                            ? "text-blue-600 font-semibold"
-                            : "text-gray-600 hover:text-blue-600"}
-                    >
-                        Tasks
-                    </button>
+        <h1 className="text-xl font-bold text-slate-800">
+          TaskFlow
+        </h1>
 
-                    {/* Theme Icon - UI only */}
-                    <button className="text-gray-600 text-xl">
-                        ☾
-                    </button>
+        <div className="flex gap-2">
+          <NavLink
+            to="/"
+            end
+            className={navLinkClass}
+          >
+            Dashboard
+          </NavLink>
 
+          <NavLink
+            to="/tasks"
+            className={navLinkClass}
+          >
+            My Tasks
+          </NavLink>
+        </div>
 
-                </div>
-            </div>
-        </nav>
-    );
+      </div>
+    </nav>
+  );
 }
 
 export default Navbar;

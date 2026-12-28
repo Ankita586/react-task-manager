@@ -1,16 +1,90 @@
-# React + Vite
+React Task Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A simple task management app built with React. This project is part of my journey to learn React and understand how real-world applications are built.
 
-Currently, two official plugins are available:
+🎯 Goal
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Build a functional task manager while learning React concepts, JavaScript fundamentals, and good development practices through practical implementation.
 
-## React Compiler
+🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React
 
-## Expanding the Oxlint configuration
+JavaScript
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Tailwind CSS v4
+
+Vite
+
+✨ Features
+
+Dashboard with task statistics
+
+Add and delete tasks
+
+Mark tasks as completed
+
+Organize tasks by date
+
+Track task completion progress
+
+📁 Project Structure
+
+src/
+├── components/
+│   ├── Navbar.jsx
+│   ├── ProgressBar.jsx
+│   └── TaskCard.jsx
+├── pages/
+│   ├── Dashboard.jsx
+│   └── Tasks.jsx
+├── App.css
+├── App.jsx
+├── index.css
+└── main.jsx
+
+📚 Learning Roadmap
+
+React fundamentals, components, props and state
+
+React Hooks and state management
+
+React Router
+
+API integration using Fetch API
+
+Loading and error handling
+
+Local storage
+
+Performance optimization
+
+Lazy loading and code splitting
+
+Error boundaries
+
+CSR and SSR
+
+🚀 Future Improvements
+
+Edit tasks
+
+Save tasks using Local Storage
+
+Functional light and dark themes
+
+Add React Router
+
+Integrate APIs
+
+Improve UI and performance
+
+Add more useful productivity features
+
+🎓 Learning Approach
+
+I am building this project step by step, focusing on understanding the concepts behind every feature rather than simply copying code.
+
+🔗 Repository
+
+GitHub – React Task Manager

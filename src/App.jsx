@@ -1,22 +1,30 @@
 import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import Dashboard from "./pages/Dashboard";
 import Tasks from "./pages/Tasks";
-const App=()=> {
- const [activePage, setActivePage] = useState("Dashboard");
+
+function App() {
+  const [tasks, setTasks] = useState([]);
+
   return (
-   <div className="min-h-screen bg-gray-50">
+    <>
+      <Navbar />
 
-            <Navbar 
-            activePage={activePage}
-                setActivePage={setActivePage}
-                />
-            {activePage === "Dashboard" && <Dashboard />}
+      <Routes>
+        <Route
+          path="/"
+          element={<Dashboard tasks={tasks} />}
+        />
 
-            {activePage === "Tasks" && <Tasks />}
-            
-        </div>  
-  )
+        <Route
+          path="/tasks"
+          element={<Tasks tasks={tasks} setTasks={setTasks} />}
+        />
+      </Routes>
+    </>
+  );
 }
 
 export default App;
