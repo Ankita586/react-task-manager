@@ -1,90 +1,83 @@
-React Task Manager
+# TaskFlow — React Task Manager
 
-A simple task management app built with React. This project is part of my journey to learn React and understand how real-world applications are built.
+A simple task management application built with **React**. TaskFlow helps organize daily tasks by date, track completion, and view overall progress through a dashboard.
 
-🎯 Goal
+This project is part of my hands-on learning journey with React, JavaScript, component-based UI development, and client-side routing.
 
-Build a functional task manager while learning React concepts, JavaScript fundamentals, and good development practices through practical implementation.
+## Tech Stack
 
-🛠️ Tech Stack
+- **React 19** — UI and component-based development
+- **JavaScript (ES6+)** — application logic
+- **Tailwind CSS 4** — styling
+- **React Router 7** — client-side navigation
+- **Vite** — development server and build tool
 
-React
+## Project Structure
 
-JavaScript
+```text
+react-task-manager/
+├── public/
+│   ├── App.jsx
+│   ├── Child.jsx
+│   ├── Parent.jsx
+│   ├── favicon.svg
+│   ├── icons.svg
+│   └── index.css
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   └── TaskCard.jsx
+│   ├── pages/
+│   │   ├── Dashboard.jsx
+│   │   ├── NotFound.jsx
+│   │   ├── TaskDetails.jsx
+│   │   └── Tasks.jsx
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
+```
 
-Tailwind CSS v4
+## Getting Started
 
-Vite
+### 1. Clone the repository
 
-✨ Features
+```bash
+git clone https://github.com/Ankita586/react-task-manager.git
+cd react-task-manager
+```
 
-Dashboard with task statistics
+### 2. Install dependencies
 
-Add and delete tasks
+```bash
+npm install
+```
 
-Mark tasks as completed
+### 3. Start the development server
 
-Organize tasks by date
+```bash
+npm run dev
+```
 
-Track task completion progress
+Open the local URL shown in your terminal to use the application.
 
-📁 Project Structure
+## Available Scripts
 
-src/
-├── components/
-│   ├── Navbar.jsx
-│   ├── ProgressBar.jsx
-│   └── TaskCard.jsx
-├── pages/
-│   ├── Dashboard.jsx
-│   └── Tasks.jsx
-├── App.css
-├── App.jsx
-├── index.css
-└── main.jsx
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run Oxlint |
 
-📚 Learning Roadmap
+## State Management
 
-React fundamentals, components, props and state
+Task data is currently managed with React's `useState` and shared between the Dashboard and Tasks pages through props. The data is held in memory, so tasks reset when the page is refreshed.
 
-React Hooks and state management
+## Learning by Building
 
-React Router
-
-API integration using Fetch API
-
-Loading and error handling
-
-Local storage
-
-Performance optimization
-
-Lazy loading and code splitting
-
-Error boundaries
-
-CSR and SSR
-
-🚀 Future Improvements
-
-Edit tasks
-
-Save tasks using Local Storage
-
-Functional light and dark themes
-
-Add React Router
-
-Integrate APIs
-
-Improve UI and performance
-
-Add more useful productivity features
-
-🎓 Learning Approach
-
-I am building this project step by step, focusing on understanding the concepts behind every feature rather than simply copying code.
-
-🔗 Repository
-
-GitHub – React Task Manager
+I am developing this project incrementally to understand how React concepts work together in a practical application—from components and state to routing and user interactions.
