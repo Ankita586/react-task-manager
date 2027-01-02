@@ -1,71 +1,86 @@
+import { useContext } from "react";
+import { TaskContext } from "../context/TaskContext";
 
-function Dashboard({ tasks }) {
+function Dashboard() {
 
-  const totalTasks = tasks.length;
+  const { tasks } = useContext(TaskContext);
 
-  const completedTasks = tasks.filter(
-    (task) => task.completed
+  const total = tasks.length;
+
+  const completed = tasks.filter(
+    task => task.completed
   ).length;
 
-  const pendingTasks = totalTasks - completedTasks;//mathematical formulae
+  const remaining = total - completed;
 
-  const progress = totalTasks === 0
+  const progress = total === 0
     ? 0
-    : Math.round((completedTasks / totalTasks) * 100);
+    : (completed / total) * 100;
 
   return (
-    <section id="dashboard" className="mb-10">
+    <div className="space-y-8">
 
-      <h2 className="text-2xl font-bold text-slate-800">
-        Dashboard
-      </h2>
+      <div>
+        <h1 className="text-3xl font-bold text-gray-800">
+          Dashboard
+        </h1>
 
-      <p className="text-slate-500 mt-2 mb-6">
-        Welcome back! Let's organize your day.
-      </p>
+        <p className="mt-2 text-gray-500">
+          Track your daily productivity.
+        </p>
+      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
 
-        <div className="bg-white p-5 rounded-xl border">
-          <p className="text-slate-500">Total Tasks</p>
-          <h3 className="text-3xl font-bold mt-2">
-            {totalTasks}
-          </h3>
+        <div className="rounded-xl border bg-white p-6">
+          <p className="text-sm text-gray-500">Total Tasks</p>
+          <h2 className="mt-3 text-3xl font-bold">{total}</h2>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border">
-          <p className="text-slate-500">Completed</p>
-          <h3 className="text-3xl font-bold text-green-600 mt-2">
-            {completedTasks}
-          </h3>
+        <div className="rounded-xl border bg-white p-6">
+          <p className="text-sm text-gray-500">Completed</p>
+          <h2 className="mt-3 text-3xl font-bold text-green-600">
+            {completed}
+          </h2>
         </div>
 
-        <div className="bg-white p-5 rounded-xl border">
-          <p className="text-slate-500">Pending</p>
-          <h3 className="text-3xl font-bold text-orange-500 mt-2">
-            {pendingTasks}
-          </h3>
+        <div className="rounded-xl border bg-white p-6">
+          <p className="text-sm text-gray-500">Remaining</p>
+          <h2 className="mt-3 text-3xl font-bold text-orange-500">
+            {remaining}
+          </h2>
         </div>
 
       </div>
 
-      <div className="mt-6 bg-white p-5 rounded-xl border">
+      <div className="rounded-xl border bg-white p-6">
 
-        <div className="flex justify-between mb-3">
-          <span className="font-medium">Overall Progress</span>
-          <span className="font-semibold">{progress}%</span>
+        <div className="mb-4 flex justify-between">
+          <h2 className="font-semibold text-gray-800">
+            Overall Progress
+          </h2>
+
+          <span className="font-semibold text-violet-600">
+            {progress.toFixed(1)}%
+          </span>
         </div>
 
-        <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+        <div className="h-3 overflow-hidden rounded-full bg-gray-100">
+
           <div
-            className="h-full bg-blue-600 rounded-full transition-all"
+            className="h-full rounded-full bg-violet-600 transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
+
         </div>
+
+        <p className="mt-3 text-sm text-gray-500">
+          {completed} out of {total} tasks completed.
+        </p>
 
       </div>
 
-    </section>
+    </div>
   );
 }
 

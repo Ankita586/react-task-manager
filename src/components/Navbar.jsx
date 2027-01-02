@@ -1,37 +1,36 @@
 import { NavLink } from "react-router-dom";
 
 function Navbar() {
-  const navLinkClass = ({ isActive }) =>
-    `px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-      isActive
-        ? "bg-blue-600 text-white"
-        : "text-slate-600 hover:bg-slate-100"
-    }`;
-
   return (
-    <nav className="bg-white border-b border-slate-200">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+    <nav className="flex items-center justify-between border-b border-gray-200 bg-white px-8 py-5">
 
-        <h1 className="text-xl font-bold text-slate-800">
-          TaskFlow
-        </h1>
+      <h1 className="text-2xl font-bold text-violet-600">
+        TaskFlow
+      </h1>
 
-        <div className="flex gap-2">
-          <NavLink
-            to="/"
-            end
-            className={navLinkClass}
-          >
-            Dashboard
-          </NavLink>
+      <div className="flex gap-8 text-sm font-medium">
 
-          <NavLink
-            to="/tasks"
-            className={navLinkClass}
-          >
-            My Tasks
-          </NavLink>
-        </div>
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            isActive
+              ? "text-violet-600"
+              : "text-gray-500 hover:text-violet-600"
+          }
+        >
+          Dashboard
+        </NavLink>
+
+        <NavLink
+          to="/tasks"
+          className={({ isActive }) =>
+            isActive
+              ? "text-violet-600"
+              : "text-gray-500 hover:text-violet-600"
+          }
+        >
+          Tasks
+        </NavLink>
 
       </div>
     </nav>

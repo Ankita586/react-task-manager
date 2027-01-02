@@ -1,253 +1,128 @@
-
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { Link } from "react-router-dom";
 import TaskCard from "../components/TaskCard";
+import { TaskContext } from "../context/TaskContext";
+function Tasks() {
+  const { tasks, addTask, deleteTask, toggleTask, editTask } =
+    useContext(TaskContext);
+  const [title, setTitle] = useState("");
+  const [date, setDate] = useState("");
 
-function Tasks({ tasks, setTasks }) {
-  const [taskTitle, setTaskTitle] = useState("");
-  const [taskDate, setTaskDate] = useState("");
-  const [selectedDate, setSelectedDate] = useState("");
-
-  const [filter, setFilter] = useState("all");
-
-  const [editingTask, setEditingTask] = useState(null);
-  const [editedTitle, setEditedTitle] = useState("");
-  const [editedDate, setEditedDate] = useState("");
-
-  // Get unique dates from tasks
-  const allDates = tasks.map((task) => task.date);
-
-  const dates = allDates.filter(
-    (date, index) => date && allDates.indexOf(date) === index
-  );
-
-  // Get tasks for selected date
-  const selectedTasks = tasks.filter(
-    (task) => task.date === selectedDate
-  );
-
-  // Apply status filter
-  const filteredTasks = selectedTasks.filter((task) => {
-    if (filter === "pending") return !task.completed;
-    if (filter === "completed") return task.completed;
-    return true;
-  });
-
-  // Add task
-  function handleAddTask(e) {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (taskTitle.trim() === "" || taskDate === "") return;
+    if (!title.trim() || !date) return;
 
-    const newTask = {
-      id: Date.now(),
-      title: taskTitle,
-      completed: false,
-      date: taskDate,
-    };
+    addTask(title.trim(), date);
 
-    setTasks([...tasks, newTask]);
+    setTitle("");
+    setDate("");
+  };
 
-    setSelectedDate(taskDate);
-    setTaskTitle("");
-  }
+  // Group tasks by date
+  const groupedTasks = tasks.reduce((groups, task) => {
+    if (!groups[task.date]) {
+      groups[task.date] = [];
+    }
 
-  // Complete task
-  function handleToggleTask(id) {
-    setTasks(
-      tasks.map((task) =>
-        task.id === id
-          ? { ...task, completed: !task.completed }
-          : task
-      )
-    );
-  }
+    groups[task.date].push(task);
 
-  // Delete task
-  function handleDeleteTask(id) {
-    setTasks(tasks.filter((task) => task.id !== id));
-  }
+    return groups;
+  }, {});
 
-  // Edit task
-  function handleEdit(task) {
-    setEditingTask(task);
-    setEditedTitle(task.title);
-    setEditedDate(task.date);
-  }
+  const sortedDates = Object.keys(groupedTasks).sort();
 
-  // Update task
-  function handleUpdateTask(e) {
-    e.preventDefault();
-
-    if (editedTitle.trim() === "" || editedDate === "") return;
-
-    setTasks(
-      tasks.map((task) =>
-        task.id === editingTask.id
-          ? {
-              ...task,
-              title: editedTitle,
-              date: editedDate,
-            }
-          : task
-      )
-    );
-
-    setSelectedDate(editedDate);
-    setEditingTask(null);
-    setEditedTitle("");
-    setEditedDate("");
-  }
+  const formatDate = (date) => {
+    return new Date(date + "T00:00:00").toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  };
 
   return (
-    <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold text-gray-800">My Tasks</h1>
 
-      <h2 className="text-2xl font-bold text-slate-800">
-        My Tasks
-      </h2>
+        <p className="mt-2 text-gray-500">Organize your daily tasks.</p>
+      </div>
 
-      <p className="text-slate-500 text-sm mt-1 mb-6">
-        Plan your tasks day by day.
-      </p>
+      {/* Add Task Form */}
 
-      {/* Add task */}
       <form
-        onSubmit={handleAddTask}
-        className="bg-white border rounded-xl p-4 flex flex-col sm:flex-row gap-3"
+        onSubmit={handleSubmit}
+        className="flex flex-wrap gap-4 rounded-xl border bg-white p-6"
       >
         <input
           type="text"
-          placeholder="Enter task..."
-          value={taskTitle}
-          onChange={(e) => setTaskTitle(e.target.value)}
-          className="flex-1 min-w-0 border rounded-lg px-3 py-3"
+          placeholder="Enter task name..."
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          required
+          className="min-w-48 flex-1 rounded-lg border border-gray-200 px-4 py-3 outline-none focus:border-violet-500"
         />
 
         <input
           type="date"
-          value={taskDate}
-          onChange={(e) => setTaskDate(e.target.value)}
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
           required
-          className="border rounded-lg px-3 py-3"
+          className="rounded-lg border border-gray-200 px-4 py-3 outline-none focus:border-violet-500"
         />
 
         <button
           type="submit"
-          className="bg-blue-600 text-white rounded-lg px-5 py-3"
+          className="rounded-lg bg-violet-600 px-6 py-3 font-medium text-white hover:bg-violet-700"
         >
-          Add Task
+          + Add Task
         </button>
       </form>
 
-      {/* Date boxes */}
-      <div className="mt-8">
-        <h3 className="font-semibold text-lg mb-4">
-          Your Schedule
-        </h3>
+      {/* Date-wise Task Groups */}
 
-        {dates.length === 0 ? (
-          <p className="text-slate-400 text-sm">
-            No scheduled tasks yet.
-          </p>
-        ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+      <div className="space-y-8">
+        {sortedDates.length === 0 ? (
+          <div className="rounded-xl border border-dashed p-10 text-center">
+            <h2 className="font-semibold text-gray-700">No tasks yet</h2>
 
-            {dates.map((date) => (
-              <button
-                key={date}
-                onClick={() => setSelectedDate(date)}
-                className={`border rounded-xl p-4 text-left ${
-                  selectedDate === date
-                    ? "border-blue-500 bg-blue-50"
-                    : "bg-white hover:border-blue-300"
-                }`}
-              >
-                <p className="text-sm text-slate-500">
-                  {date}
-                </p>
-
-                <p className="text-lg font-bold mt-1">
-                  {tasks.filter((task) => task.date === date).length} Tasks
-                </p>
-              </button>
-            ))}
-
+            <p className="mt-2 text-sm text-gray-500">
+              Add your first task to get started.
+            </p>
           </div>
+        ) : (
+          sortedDates.map((date) => (
+            <div key={date}>
+              <h2 className="mb-4 font-semibold text-gray-700">
+                {formatDate(date)}
+              </h2>
+
+              <div className="space-y-3">
+                {groupedTasks[date].map((task) => (
+                  <div key={task.id} className="space-y-2">
+                    <TaskCard
+                      task={task}
+                      deleteTask={deleteTask}
+                      toggleTask={toggleTask}
+                      editTask={editTask}
+                    />
+
+                    <div className="px-2">
+                      <Link
+                        to={`/tasks/${task.id}`}
+                        className="text-xs text-violet-600 hover:underline"
+                      >
+                        View details →
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))
         )}
       </div>
-
-      {/* Tasks for selected date */}
-      <div className="mt-8">
-
-        <h3 className="font-semibold text-lg mb-4">
-          Tasks for {selectedDate || "Select a date"}
-        </h3>
-
-        {/* Status filters */}
-        <div className="flex flex-wrap gap-2 mb-5">
-          <button onClick={() => setFilter("all")}>All</button>
-          <button onClick={() => setFilter("pending")}>Pending</button>
-          <button onClick={() => setFilter("completed")}>Completed</button>
-        </div>
-
-        {/* Task list */}
-        <div className="space-y-3">
-
-          {filteredTasks.length === 0 ? (
-            <p className="text-slate-400">
-              Select a date to see your tasks.
-            </p>
-          ) : (
-            filteredTasks.map((task) => (
-              <div key={task.id}>
-
-                <TaskCard
-                  task={task}
-                  onToggle={handleToggleTask}
-                  onDelete={handleDeleteTask}
-                  onEdit={handleEdit}
-                />
-
-                {editingTask?.id === task.id && (
-                  <form
-                    onSubmit={handleUpdateTask}
-                    className="flex flex-col sm:flex-row gap-2 mt-3 p-3 border rounded-lg"
-                  >
-                    <input
-                      value={editedTitle}
-                      onChange={(e) => setEditedTitle(e.target.value)}
-                      className="flex-1 min-w-0 border rounded-lg p-2"
-                    />
-
-                    <input
-                      type="date"
-                      value={editedDate}
-                      onChange={(e) => setEditedDate(e.target.value)}
-                      required
-                      className="border rounded-lg p-2"
-                    />
-
-                    <button type="submit" className="bg-green-600 text-white px-4 py-2 rounded-lg">
-                      Save
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setEditingTask(null)}
-                      className="border px-4 py-2 rounded-lg"
-                    >
-                      Cancel
-                    </button>
-                  </form>
-                )}
-
-              </div>
-            ))
-          )}
-
-        </div>
-      </div>
-
-    </section>
+    </div>
   );
 }
 
